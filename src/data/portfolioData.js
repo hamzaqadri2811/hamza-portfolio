@@ -12,6 +12,7 @@ export const PROFILE = {
   tagline:
     'I build fast, secure web apps with MERN, .NET and PHP, from e-commerce stores to admin dashboards.',
   email: 'hamzaqadri2811@gmail.com',
+  github: 'https://github.com/hamzaqadri2811',
   whatsappNumber: '923112584896',
   whatsappUrl: 'https://wa.me/923112584896',
   location: 'Pakistan · Remote Worldwide',

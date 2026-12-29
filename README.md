@@ -2,6 +2,8 @@
 
 Personal portfolio website for **Muhammad Hamza Qadri**, showcasing full-stack web development work across **MERN**, **ASP.NET Core (.NET)**, and **PHP**.
 
+- **Live Portfolio:** [https://hamza-portfolio-three-vert.vercel.app](https://hamza-portfolio-three-vert.vercel.app)
+
 ## Featured Live Client Project
 
 - **MishoraBlush** — Custom-coded e-commerce storefront built for a beauty brand client, live on its own domain and ranking first on Google for its brand name: [https://mishorablush.com](https://mishorablush.com)
@@ -31,4 +33,5 @@ npm run preview
 ## Contact
 
 - **Email:** hamzaqadri2811@gmail.com
+- **GitHub:** [https://github.com/hamzaqadri2811](https://github.com/hamzaqadri2811)
 - **WhatsApp:** [https://wa.me/923112584896](https://wa.me/923112584896)
