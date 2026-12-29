@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+}
+
+/* ============================================
+   Dual Theme Tokens — Dark (default) & Light
+   ============================================ */
+:root,
+[data-theme="dark"] {
+  --bg: #111111;
+  --card: #1a1a1a;
+  --card-elevated: #222222;
+  --text: #f5f0e8;
+  --muted: #a39e96;
+  --border: #2a2a2a;
+  --accent: #e85d1f;
+  --accent-hover: #f26e32;
+  --accent-fg: #111111;
+  --watermark: #1e1e1e;
+  --nav-glass: rgba(17, 17, 17, 0.72);
+  --nav-pill-active: #262626;
+  --footer-bg: #0c0c0c;
+  --input-bg: #131313;
+  --skeleton-base: #202020;
+  --skeleton-shine: #2c2c2c;
+  --shadow-color: rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f5f0e8;
+  --card: #ffffff;
+  --card-elevated: #faf7f2;
+  --text: #111111;
+  --muted: #5a554e;
+  --border: #e3d9c8;
+  --accent: #e85d1f;
+  --accent-hover: #f26e32;
+  --accent-fg: #111111;
+  --watermark: #e9e0d2;
+  --nav-glass: rgba(245, 240, 232, 0.78);
+  --nav-pill-active: #ffffff;
+  --footer-bg: #ede5d8;
+  --input-bg: #faf7f2;
+  --skeleton-base: #e7dfd1;
+  --skeleton-shine: #f2ece2;
+  --shadow-color: rgba(17, 17, 17, 0.08);
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+}
+
+/* Always-dark arch studio surface (intentional signature frame in both themes) */
+.arch-studio-bg {
+  background: radial-gradient(
+      circle at 50% 42%,
+      rgba(232, 93, 31, 0.34) 0%,
+      rgba(196, 72, 20, 0.14) 38%,
+      rgba(17, 17, 17, 0) 70%
+    ),
+    #121212;
+}
+
+/* Subtle bottom/edge vignette inside the arch so character blends cleanly */
+.arch-inner-vignette {
+  background: radial-gradient(
+      ellipse 95% 88% at 50% 42%,
+      rgba(18, 18, 18, 0) 58%,
+      rgba(18, 18, 18, 0.72) 100%
+    ),
+    linear-gradient(to top, rgba(17, 17, 17, 0.65) 0%, rgba(17, 17, 17, 0) 26%);
+}
+
+/* Skeleton shimmer animation for lazy project images */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--skeleton-base);
+}
+
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--skeleton-shine) 50%,
+    transparent 100%
+  );
+  animation: shimmer 1.35s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer::after {
+    animation: none;
+  }
+}
+
+/* Subtle section ambient glow for Contact */
+.contact-ambient {
+  background: radial-gradient(
+    ellipse at 50% 100%,
+    rgba(232, 93, 31, 0.12) 0%,
+    transparent 65%
+  );
+}
+
+/* View Transitions API — circular theme reveal (600ms) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}

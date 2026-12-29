@@ -1,0 +1,16 @@
+# Dependencies
+node_modules
+
+# Production build
+dist
+
+# QA screenshots
+qa-screenshots
+
+# Local & environment files
+.env
+.env.*
+.vercel
+*.log
+.DS_Store
+Thumbs.db
