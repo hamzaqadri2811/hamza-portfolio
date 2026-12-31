@@ -10,6 +10,7 @@ import Services from './components/Services'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import WhatsAppFloat from './components/WhatsAppFloat'
+import Loader from './components/Loader'
 
 function getInitialTheme() {
   if (typeof window === 'undefined') return 'dark'
@@ -25,6 +26,13 @@ function getInitialTheme() {
 export default function App() {
   const [theme, setTheme] = useState(getInitialTheme)
   const [selectedServices, setSelectedServices] = useState([])
+  const [loaderComplete, setLoaderComplete] = useState(
+    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  )
+
+  const handleLoaderComplete = useCallback(() => {
+    setLoaderComplete(true)
+  }, [])
 
   // Keep DOM attribute, meta theme-color, and localStorage synced
   useEffect(() => {
@@ -99,9 +107,10 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] transition-colors duration-200">
+        {!loaderComplete && <Loader onComplete={handleLoaderComplete} />}
         <Navbar theme={theme} onToggleTheme={handleToggleTheme} />
         <main>
-          <Hero />
+          <Hero entranceReady={loaderComplete} />
           <About />
           <Skills />
           <Projects />

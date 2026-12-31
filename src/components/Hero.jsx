@@ -2,7 +2,15 @@ import { motion } from 'framer-motion'
 import { ArrowRight, Mail } from 'lucide-react'
 import { PROFILE } from '../data/portfolioData'
 
-export default function Hero() {
+function entrance(ready, initial, animate, duration, delay = 0, ease = 'easeOut') {
+  return {
+    initial,
+    animate: ready ? animate : initial,
+    transition: { duration, delay, ease },
+  }
+}
+
+export default function Hero({ entranceReady = true }) {
   return (
     <section
       id="home"
@@ -27,9 +35,14 @@ export default function Hero() {
       <div className="relative z-10 mx-auto my-auto grid w-full max-w-7xl grid-cols-1 items-center gap-6 px-5 sm:gap-10 sm:px-8 lg:grid-cols-12 lg:gap-12">
         {/* Left Column — Arch-shaped Always-Dark Studio Panel (renders FIRST on mobile) */}
         <motion.div
-          initial={{ opacity: 0, y: 22 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          {...entrance(
+            entranceReady,
+            { opacity: 0, y: 22 },
+            { opacity: 1, y: 0 },
+            0.7,
+            0,
+            [0.22, 1, 0.36, 1],
+          )}
           className="relative flex justify-center lg:col-span-5 lg:justify-start"
         >
           {/* Outer wrapper holds floating badge outside overflow-hidden */}
@@ -67,9 +80,13 @@ export default function Hero() {
 
             {/* Floating Arch Corner Badge — white bg in light theme, dark bg in dark theme */}
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.35 }}
+              {...entrance(
+                entranceReady,
+                { opacity: 0, y: 10 },
+                { opacity: 1, y: 0 },
+                0.5,
+                0.35,
+              )}
               style={{ boxShadow: '0 12px 30px -10px var(--shadow-color)' }}
               className="absolute -bottom-3 -right-2 z-30 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card)] px-3.5 py-1.5 text-[11px] font-bold tracking-[0.08em] text-[var(--text)] sm:-right-5 sm:bottom-5 sm:px-4 sm:py-2 sm:text-xs"
             >
@@ -84,9 +101,13 @@ export default function Hero() {
         <div className="relative z-10 flex flex-col items-start lg:col-span-7 lg:pl-6">
           {/* Availability badge */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
+            {...entrance(
+              entranceReady,
+              { opacity: 0, y: 14 },
+              { opacity: 1, y: 0 },
+              0.5,
+              0.1,
+            )}
             className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card)] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.15em] text-[var(--text)] sm:mb-5 sm:px-4 sm:py-1.5"
           >
             <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
@@ -95,9 +116,13 @@ export default function Hero() {
 
           {/* Editorial Heading */}
           <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.18 }}
+            {...entrance(
+              entranceReady,
+              { opacity: 0, y: 16 },
+              { opacity: 1, y: 0 },
+              0.6,
+              0.18,
+            )}
             className="font-serif text-[2.5rem] font-medium leading-[1.06] tracking-tight text-[var(--text)] sm:text-6xl lg:text-[4.65rem]"
           >
             Hi, I&apos;m{' '}
@@ -106,9 +131,13 @@ export default function Hero() {
 
           {/* Subheading */}
           <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.24 }}
+            {...entrance(
+              entranceReady,
+              { opacity: 0, y: 14 },
+              { opacity: 1, y: 0 },
+              0.55,
+              0.24,
+            )}
             className="mt-2.5 text-xs font-semibold uppercase tracking-[0.22em] text-[var(--muted)] sm:mt-3 sm:text-sm"
           >
             {PROFILE.role}
@@ -116,9 +145,13 @@ export default function Hero() {
 
           {/* Supporting Paragraph */}
           <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.3 }}
+            {...entrance(
+              entranceReady,
+              { opacity: 0, y: 14 },
+              { opacity: 1, y: 0 },
+              0.55,
+              0.3,
+            )}
             className="mt-3.5 max-w-xl text-sm leading-relaxed text-[var(--muted)] sm:mt-5 sm:text-base"
           >
             {PROFILE.tagline}
@@ -126,9 +159,13 @@ export default function Hero() {
 
           {/* Tech Stack Pills */}
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.36 }}
+            {...entrance(
+              entranceReady,
+              { opacity: 0, y: 12 },
+              { opacity: 1, y: 0 },
+              0.5,
+              0.36,
+            )}
             className="mt-4 flex flex-wrap gap-1.5 sm:mt-6 sm:gap-2"
           >
             {PROFILE.heroTechTags.map((tag) => (
@@ -143,9 +180,13 @@ export default function Hero() {
 
           {/* Action Buttons */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.42 }}
+            {...entrance(
+              entranceReady,
+              { opacity: 0, y: 14 },
+              { opacity: 1, y: 0 },
+              0.55,
+              0.42,
+            )}
             className="mt-5 flex w-full flex-wrap items-center gap-2.5 sm:mt-8 sm:w-auto sm:gap-3"
           >
             <a
@@ -168,9 +209,13 @@ export default function Hero() {
 
       {/* Bottom Stats Row */}
       <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.5 }}
+        {...entrance(
+          entranceReady,
+          { opacity: 0, y: 18 },
+          { opacity: 1, y: 0 },
+          0.6,
+          0.5,
+        )}
         className="relative z-10 mx-auto mt-12 w-full max-w-7xl px-5 sm:px-8"
       >
         <div
