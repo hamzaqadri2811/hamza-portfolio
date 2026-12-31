@@ -135,6 +135,7 @@
 
 /* Cartoon logo intro */
 .cartoon-loader {
+  --loader-time-scale: 1;
   position: fixed;
   inset: 0;
   z-index: 10000;
@@ -142,13 +143,17 @@
   place-items: center;
   overflow: hidden;
   background: #111111;
-  transform: translateY(0);
-  transition: transform 600ms cubic-bezier(0.65, 0, 0.35, 1);
+  animation:
+    loader-exit
+    calc(var(--loader-time-scale) * 700ms)
+    cubic-bezier(0.65, 0, 0.35, 1)
+    calc(var(--loader-time-scale) * 3000ms)
+    both;
   will-change: transform;
 }
 
-.cartoon-loader--exiting {
-  transform: translateY(-100%);
+.cartoon-loader--repeat {
+  --loader-time-scale: 0.486486;
 }
 
 .cartoon-loader__logo {
@@ -159,40 +164,50 @@
 }
 
 .loader__part {
-  --draw-delay: 0s;
+  --draw-delay: 0ms;
+  --draw-duration: 200ms;
+  --fill-delay: 1600ms;
   --shape-fill: #f5f0e8;
   --shape-stroke: #d8d1c8;
 }
 
 .loader__head {
-  --draw-delay: 0s;
+  --draw-delay: 0ms;
+  --draw-duration: 350ms;
   --shape-fill: #d99b70;
   --shape-stroke: #b87952;
 }
 
 .loader__cap {
-  --draw-delay: 0.11s;
+  --draw-delay: 350ms;
+  --draw-duration: 250ms;
   --shape-fill: #292929;
   --shape-stroke: #1a1a1a;
 }
 
 .loader__hoodie {
-  --draw-delay: 0.22s;
+  --draw-delay: 600ms;
+  --draw-duration: 400ms;
   --shape-fill: #e85d1f;
   --shape-stroke: #bd4716;
 }
 
 .loader__wave {
-  --draw-delay: 0.33s;
+  --draw-delay: 1000ms;
+  --draw-duration: 240ms;
+  --fill-delay: 1600ms;
   --shape-fill: #d99b70;
   --shape-stroke: #b87952;
   transform-box: view-box;
   transform-origin: 116px 77px;
-  animation: loader-wave 160ms ease-in-out 870ms 1;
+  animation:
+    loader-wave calc(var(--loader-time-scale) * 280ms) ease-in-out
+      calc(var(--loader-time-scale) * 2250ms) 2;
 }
 
 .loader__laptop {
-  --draw-delay: 0.44s;
+  --draw-delay: 1240ms;
+  --draw-duration: 160ms;
   --shape-fill: #777777;
   --shape-stroke: #575757;
 }
@@ -206,11 +221,20 @@
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   animation:
-    loader-draw 180ms ease-out var(--draw-delay) both,
-    loader-fill 140ms ease-out 730ms both;
+    loader-draw
+      calc(var(--loader-time-scale) * var(--draw-duration))
+      ease-out
+      calc(var(--loader-time-scale) * var(--draw-delay))
+      both,
+    loader-fill
+      calc(var(--loader-time-scale) * 300ms)
+      ease
+      calc(var(--loader-time-scale) * var(--fill-delay))
+      both;
 }
 
 .loader__text {
+  --fill-delay: 1900ms;
   fill: transparent;
   stroke: #ffffff;
   stroke-width: 1;
@@ -219,8 +243,16 @@
   stroke-dashoffset: 1000;
   font-family: var(--font-sans);
   animation:
-    loader-text-draw 180ms ease-out 550ms both,
-    loader-text-fill 140ms ease-out 730ms both;
+    loader-text-draw
+      calc(var(--loader-time-scale) * 200ms)
+      ease-out
+      calc(var(--loader-time-scale) * 1400ms)
+      both,
+    loader-text-fill
+      calc(var(--loader-time-scale) * 300ms)
+      ease
+      calc(var(--loader-time-scale) * var(--fill-delay))
+      both;
 }
 
 .loader__text-small {
@@ -274,6 +306,12 @@
   }
 }
 
+@keyframes loader-exit {
+  to {
+    transform: translateY(-100%);
+  }
+}
+
 /* View Transitions API — circular theme reveal (600ms) */
 ::view-transition-old(root),
 ::view-transition-new(root) {
@@ -291,11 +329,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .cartoon-loader {
-    transition: none;
-  }
-
-  .cartoon-loader--exiting {
-    transform: translateY(-100%);
+    animation: none;
   }
 
   .loader__shape,

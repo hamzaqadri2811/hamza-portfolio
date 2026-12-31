@@ -1,10 +1,27 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 
-const EXIT_DELAY = 1330
-const MAX_DURATION = 1950
+const SESSION_KEY = 'hamza-loader-played'
+const REPEAT_VISIT = (() => {
+  if (
+    typeof window === 'undefined' ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    return false
+  }
+
+  try {
+    const hasPlayed = window.sessionStorage.getItem(SESSION_KEY) === 'true'
+    if (!hasPlayed) window.sessionStorage.setItem(SESSION_KEY, 'true')
+    return hasPlayed
+  } catch {
+    return false
+  }
+})()
+
+const TIME_SCALE = REPEAT_VISIT ? 0.486486 : 1
+const MAX_DURATION = REPEAT_VISIT ? 2000 : 3950
 
 export default function Loader({ onComplete }) {
-  const [isExiting, setIsExiting] = useState(false)
   const completed = useRef(false)
   const completeRef = useRef(() => {})
 
@@ -26,11 +43,9 @@ export default function Loader({ onComplete }) {
     }
 
     completeRef.current = complete
-    const exitTimer = window.setTimeout(() => setIsExiting(true), EXIT_DELAY)
     const fallbackTimer = window.setTimeout(complete, MAX_DURATION)
 
     return () => {
-      window.clearTimeout(exitTimer)
       window.clearTimeout(fallbackTimer)
       root.style.overflow = previousRootOverflow
       body.style.overflow = previousBodyOverflow
@@ -38,18 +53,19 @@ export default function Loader({ onComplete }) {
     }
   }, [onComplete])
 
-  const handleTransitionEnd = (event) => {
-    if (event.target === event.currentTarget && event.propertyName === 'transform') {
+  const handleAnimationEnd = (event) => {
+    if (event.target === event.currentTarget && event.animationName === 'loader-exit') {
       completeRef.current()
     }
   }
 
   return (
     <div
-      className={`cartoon-loader${isExiting ? ' cartoon-loader--exiting' : ''}`}
+      className={`cartoon-loader${REPEAT_VISIT ? ' cartoon-loader--repeat' : ''}`}
+      style={{ '--loader-time-scale': TIME_SCALE }}
       role="status"
       aria-label="Loading portfolio"
-      onTransitionEnd={handleTransitionEnd}
+      onAnimationEnd={handleAnimationEnd}
     >
       <svg
         className="cartoon-loader__logo"
