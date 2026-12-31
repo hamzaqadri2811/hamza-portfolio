@@ -1,5 +1,6 @@
 import { Mail, MessageCircle } from 'lucide-react'
 import { NAV_LINKS, PROFILE } from '../data/portfolioData'
+import Logo from './Logo'
 
 export default function Footer() {
   const year = new Date().getFullYear()
@@ -10,12 +11,15 @@ export default function Footer() {
       className="border-t border-[var(--border)] py-10 transition-colors duration-200"
     >
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-5 sm:flex-row sm:px-8">
-        <div className="text-center sm:text-left">
-          <p className="text-base font-bold text-[var(--text)]">
-            {PROFILE.fullName}
-            <span className="text-[var(--accent)]">.</span>
-          </p>
-          <p className="mt-0.5 text-xs text-[var(--muted)]">{PROFILE.role}</p>
+        <div className="flex items-center gap-2 text-center sm:text-left">
+          <Logo className="h-9 w-9 shrink-0" />
+          <div>
+            <p className="text-sm font-bold text-[var(--text)]">
+              Muhammad Hamza<span className="text-[#FF4D00]">.</span>
+            </p>
+            <p className="text-[10px] tracking-[0.18em] text-[var(--muted)]">Qadri</p>
+            <p className="mt-0.5 text-xs text-[var(--muted)]">{PROFILE.role}</p>
+          </div>
         </div>
 
         <nav aria-label="Footer Navigation" className="flex flex-wrap items-center justify-center gap-5">

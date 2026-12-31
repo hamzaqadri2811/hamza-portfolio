@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
-import { NAV_LINKS, PROFILE } from '../data/portfolioData'
+import { NAV_LINKS } from '../data/portfolioData'
+import Logo from './Logo'
 import ThemeToggle from './ThemeToggle'
 
 export default function Navbar({ theme, onToggleTheme }) {
@@ -52,14 +53,21 @@ export default function Navbar({ theme, onToggleTheme }) {
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8">
-        {/* Left Logo */}
         <a
           href="#home"
           onClick={() => handleLinkClick('#home')}
-          className="relative z-10 flex items-center text-2xl font-bold tracking-tight text-[var(--text)] transition-opacity hover:opacity-85"
+          aria-label="Muhammad Hamza Qadri, home"
+          className="relative z-10 flex shrink-0 items-center gap-2 text-[var(--text)] transition-opacity hover:opacity-85"
         >
-          {PROFILE.firstName}
-          <span className="text-[var(--accent)]">.</span>
+          <Logo className="h-8 w-8 sm:h-9 sm:w-9" />
+          <span className="flex flex-col leading-tight">
+            <span className="whitespace-nowrap text-[10px] font-bold tracking-tight min-[360px]:text-[11px] sm:text-sm">
+              Muhammad Hamza<span className="text-[#FF4D00]">.</span>
+            </span>
+            <span className="hidden text-[10px] tracking-[0.18em] text-[var(--muted)] min-[360px]:block">
+              Qadri
+            </span>
+          </span>
         </a>
 
         {/* Center Glass Pill Nav (Desktop) */}
