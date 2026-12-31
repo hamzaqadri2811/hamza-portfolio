@@ -18,7 +18,7 @@ export const PROFILE = {
   location: 'Pakistan · Remote Worldwide',
   heroTechTags: ['MERN', '.NET', 'PHP', 'React', 'Node.js', 'SQL'],
   stats: [
-    { value: '1', label: 'Live Client Project', detail: 'mishorablush.com' },
+    { value: '2', label: 'Live Projects', detail: 'MishoraBlush & SharpCut' },
     { value: '3', label: 'Stacks', detail: 'MERN, .NET & PHP' },
     { value: '100%', label: 'Responsive', detail: 'Built for desktop & mobile' },
   ],
@@ -104,14 +104,16 @@ export const PROJECTS = [
     liveLabel: 'Visit Live Site',
   },
   {
-    id: 'booking-dotnet',
-    title: 'Booking System',
-    isDemo: true,
-    stackBadge: '.NET',
+    id: 'sharpcut-booking',
+    title: 'SharpCut Booking System',
+    isLiveClient: true,
+    stackBadge: 'Full-Stack Project • Live',
     description:
-      'Online reservation and appointment platform with dynamic availability slots, conflict checks, customer notifications, and an administrative schedule view.',
-    image: '/projects/booking-dotnet.webp',
-    tags: ['ASP.NET Core', 'C#', 'SQL Server', 'REST API'],
+      'Salon appointment booking system. Customers pick a service, barber, date and time slot and book online. Built with a React frontend and ASP.NET Core Web API backend with SQL database, deployed live.',
+    image: '/projects/sharpcut.webp',
+    tags: ['React', 'ASP.NET Core', 'SQL Server', 'REST API'],
+    liveUrl: 'https://sharpcut-booking.netlify.app/book',
+    liveLabel: 'Visit Live Site',
   },
   {
     id: 'pos-php',
