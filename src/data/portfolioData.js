@@ -116,6 +116,18 @@ export const PROJECTS = [
     liveLabel: 'Open Demo',
   },
   {
+    id: 'noshistan',
+    title: 'Noshistan',
+    isDemo: true,
+    stackBadge: 'Full-Stack Demo',
+    description:
+      'QR table ordering system for restaurants. Guests scan, browse the menu, customize a plate, and order from their phone. Kitchen, waiter, and cashier each get their own live board with role based login, plus an admin panel for menu, tables, and printable QR codes.',
+    image: '/projects/noshistan-home.webp',
+    tags: ['Next.js', 'PostgreSQL', 'Prisma', 'Supabase'],
+    liveUrl: 'https://noshistan-demo.vercel.app',
+    liveLabel: 'Open Demo',
+  },
+  {
     id: 'pos-php',
     title: 'POS Dashboard',
     isDemo: true,
