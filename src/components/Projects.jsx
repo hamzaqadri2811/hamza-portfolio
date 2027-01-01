@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { ExternalLink, Github, Layers } from 'lucide-react'
 import { PROJECTS } from '../data/portfolioData'
+import ProjectModalLayer from './ProjectModal'
 import SectionHeading from './SectionHeading'
 
 function ProjectImage({ src, alt, stackBadge, isLiveClient = false }) {
@@ -60,6 +61,8 @@ function ProjectImage({ src, alt, stackBadge, isLiveClient = false }) {
 }
 
 export default function Projects() {
+  const [selectedProject, setSelectedProject] = useState(null)
+
   return (
     <section
       id="projects"
@@ -86,6 +89,16 @@ export default function Projects() {
             return (
               <motion.article
                 key={project.id}
+                tabIndex={0}
+                aria-label={`View ${project.title} project details`}
+                onClick={() => setSelectedProject(project)}
+                onKeyDown={(event) => {
+                  if (event.target !== event.currentTarget) return
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault()
+                    setSelectedProject(project)
+                  }
+                }}
                 initial={{ opacity: 0, y: 22 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
@@ -95,7 +108,7 @@ export default function Projects() {
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 style={{ boxShadow: '0 10px 28px -20px var(--shadow-color)' }}
-                className={`group flex flex-col overflow-hidden rounded-3xl border bg-[var(--card)] transition-all duration-300 hover:-translate-y-1 ${
+                className={`group relative flex cursor-pointer flex-col overflow-hidden rounded-3xl border bg-[var(--card)] transition-all duration-300 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)] ${
                   project.featured
                     ? 'border-[var(--accent)] ring-1 ring-[var(--accent)]/35'
                     : 'border-[var(--border)] hover:border-[var(--accent)]/50'
@@ -108,6 +121,9 @@ export default function Projects() {
                   stackBadge={project.stackBadge}
                   isLiveClient={Boolean(project.isLiveClient)}
                 />
+                <span className="pointer-events-none absolute right-3.5 top-3.5 z-20 rounded-full border border-white/15 bg-[#111111]/85 px-3 py-1 text-[11px] font-semibold text-[#F5F0E8] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                  View details
+                </span>
 
                 {/* Card Body */}
                 <div className="flex flex-1 flex-col p-6">
@@ -139,6 +155,7 @@ export default function Projects() {
                             href={project.liveUrl}
                             target="_blank"
                             rel="noopener noreferrer"
+                            onClick={(event) => event.stopPropagation()}
                             className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-2.5 text-xs font-semibold text-[#111111] transition-colors hover:bg-[var(--accent-hover)]"
                           >
                             <ExternalLink className="h-3.5 w-3.5" />
@@ -150,6 +167,7 @@ export default function Projects() {
                             href={project.githubUrl}
                             target="_blank"
                             rel="noopener noreferrer"
+                            onClick={(event) => event.stopPropagation()}
                             className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg)] px-4 py-2.5 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--accent)]/60 hover:text-[var(--accent)]"
                           >
                             <Github className="h-3.5 w-3.5" />
@@ -170,6 +188,10 @@ export default function Projects() {
           })}
         </div>
       </div>
+      <ProjectModalLayer
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
     </section>
   )
 }

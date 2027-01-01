@@ -99,6 +99,16 @@ export const PROJECTS = [
     description:
       'Custom coded e-commerce store built for a beauty brand client. Live on its own domain and ranking first on Google for its brand name.',
     image: '/projects/mishorablush.webp',
+    gallery: [
+      '/projects/mishorablush-home.webp',
+      '/projects/mishorablush-shop.webp',
+      '/projects/mishorablush-product.webp',
+    ],
+    features: [
+      'Custom-coded e-commerce store for a real beauty brand client',
+      'Live on its own domain, ranking first on Google for its brand name',
+      'Fully responsive shopping experience',
+    ],
     tags: ['E-Commerce', 'Custom Code', 'SEO', 'Live Domain'],
     liveUrl: 'https://mishorablush.com',
     liveLabel: 'Visit Live Site',
@@ -111,9 +121,20 @@ export const PROJECTS = [
     description:
       'Barber booking system with a calendar based appointment flow, service and barber selection, and an admin panel. React frontend with a .NET API and database behind it.',
     image: '/projects/sharpcut-home.webp',
+    gallery: [
+      '/projects/sharpcut-home.webp',
+      '/projects/sharpcut-booking.webp',
+    ],
+    features: [
+      'Real-time slot availability with double-booking prevention',
+      'Admin panel with secure login to manage barbers, services and bookings',
+      'Barber time-off and salon closed days automatically block slots',
+      'React frontend with ASP.NET Core Web API and SQL database, deployed live',
+    ],
     tags: ['React', '.NET', 'SQL', 'REST API'],
     liveUrl: 'https://sharpcut-booking.netlify.app',
     liveLabel: 'Open Demo',
+    githubUrl: 'https://github.com/hamzaqadri2811/sharpcut-booking-system',
   },
   {
     id: 'noshistan',
@@ -123,9 +144,20 @@ export const PROJECTS = [
     description:
       'QR table ordering system for restaurants. Guests scan, browse the menu, customize a plate, and order from their phone. Kitchen, waiter, and cashier each get their own live board with role based login, plus an admin panel for menu, tables, and printable QR codes.',
     image: '/projects/noshistan-home.webp',
+    gallery: [
+      '/projects/noshistan-home.webp',
+      '/projects/noshistan-menu.webp',
+      '/projects/noshistan-order.webp',
+    ],
+    features: [
+      'QR-based table ordering for restaurants',
+      'Role-based live boards for kitchen and staff',
+      'Admin panel built with Next.js, PostgreSQL, Prisma and Supabase',
+    ],
     tags: ['Next.js', 'PostgreSQL', 'Prisma', 'Supabase'],
     liveUrl: 'https://noshistan-demo.vercel.app',
     liveLabel: 'Open Demo',
+    githubUrl: 'https://github.com/hamzaqadri2811/noshistan',
   },
   {
     id: 'pos-php',
@@ -135,6 +167,12 @@ export const PROJECTS = [
     description:
       'Retail Point of Sale dashboard supporting fast billing, live cart totals, stock deduction, daily sales summaries, and printable customer receipts.',
     image: '/projects/pos-php.webp',
+    gallery: ['/projects/pos-php.webp'],
+    features: [
+      'Fast billing with live cart totals',
+      'Stock deduction and daily sales summaries',
+      'Printable customer receipts',
+    ],
     tags: ['PHP', 'MySQL', 'JavaScript', 'Tailwind'],
   },
   {
@@ -145,6 +183,12 @@ export const PROJECTS = [
     description:
       'Modern corporate website crafted for crisp storytelling, fast page loads, lead generation forms, and seamless mobile responsiveness.',
     image: '/projects/business-react.webp',
+    gallery: ['/projects/business-react.webp'],
+    features: [
+      'Crisp storytelling for a modern corporate website',
+      'Fast page loads',
+      'Lead generation forms and seamless mobile responsiveness',
+    ],
     tags: ['React', 'Vite', 'Tailwind CSS', 'Responsive'],
   },
   {
@@ -155,6 +199,12 @@ export const PROJECTS = [
     description:
       'Personal finance tracker featuring categorized spending, monthly visual summaries, recurring budget targets, and quick transaction logging.',
     image: '/projects/expense-nextjs.webp',
+    gallery: ['/projects/expense-nextjs.webp'],
+    features: [
+      'Categorized spending with monthly visual summaries',
+      'Recurring budget targets',
+      'Quick transaction logging',
+    ],
     tags: ['Next.js', 'React', 'Charts', 'SQL'],
   },
   {
@@ -165,6 +215,12 @@ export const PROJECTS = [
     description:
       'Real-time messaging web application supporting instant room and direct chats, online presence indicators, typing states, and persistent history.',
     image: '/projects/chat-nodejs.webp',
+    gallery: ['/projects/chat-nodejs.webp'],
+    features: [
+      'Instant room and direct chats',
+      'Online presence indicators and typing states',
+      'Persistent message history',
+    ],
     tags: ['Node.js', 'Socket.io', 'Express', 'MongoDB'],
   },
 ]
