@@ -105,15 +105,15 @@ export const PROJECTS = [
   },
   {
     id: 'sharpcut-booking',
-    title: 'SharpCut Booking System',
-    isLiveClient: true,
-    stackBadge: 'Full-Stack Project • Live',
+    title: 'SharpCut Studio',
+    isDemo: true,
+    stackBadge: 'Full-Stack Demo',
     description:
-      'Salon appointment booking system. Customers pick a service, barber, date and time slot and book online. Built with a React frontend and ASP.NET Core Web API backend with SQL database, deployed live.',
-    image: '/projects/sharpcut.webp',
-    tags: ['React', 'ASP.NET Core', 'SQL Server', 'REST API'],
-    liveUrl: 'https://sharpcut-booking.netlify.app/book',
-    liveLabel: 'Visit Live Site',
+      'Barber booking system with a calendar based appointment flow, service and barber selection, and an admin panel. React frontend with a .NET API and database behind it.',
+    image: '/projects/sharpcut-home.webp',
+    tags: ['React', '.NET', 'SQL', 'REST API'],
+    liveUrl: 'https://sharpcut-booking.netlify.app',
+    liveLabel: 'Open Demo',
   },
   {
     id: 'pos-php',
