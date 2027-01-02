@@ -10,7 +10,7 @@ import Services from './components/Services'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import WhatsAppFloat from './components/WhatsAppFloat'
-import Loader from './components/Loader'
+import Loader, { shouldPlayLoader } from './components/Loader'
 
 function getInitialTheme() {
   if (typeof window === 'undefined') return 'dark'
@@ -26,9 +26,7 @@ function getInitialTheme() {
 export default function App() {
   const [theme, setTheme] = useState(getInitialTheme)
   const [selectedServices, setSelectedServices] = useState([])
-  const [loaderComplete, setLoaderComplete] = useState(
-    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  )
+  const [loaderComplete, setLoaderComplete] = useState(() => !shouldPlayLoader())
 
   const handleLoaderComplete = useCallback(() => {
     setLoaderComplete(true)

@@ -55,7 +55,7 @@ export default function Hero({ entranceReady = true }) {
               {/* Doorway Arch Inner Panel — stays dark charcoal + soft burnt orange glow in BOTH themes */}
               <div
                 style={{ borderRadius: '198px 198px 26px 26px' }}
-                className="relative aspect-[4/4.65] w-full overflow-hidden arch-studio-bg"
+                className="relative flex aspect-[4/4.65] w-full items-end justify-center overflow-hidden arch-studio-bg"
               >
                 {/* Soft burnt orange studio halo behind character */}
                 <div
@@ -63,18 +63,24 @@ export default function Hero({ entranceReady = true }) {
                   className="pointer-events-none absolute inset-x-0 top-[14%] mx-auto h-[68%] w-[84%] rounded-full bg-[radial-gradient(circle,rgba(232,93,31,0.38)_0%,rgba(232,93,31,0.1)_48%,transparent_74%)]"
                 />
 
-                {/* Character image cropped cleanly inside arch — zero outer rectangle leaks */}
-                <img
-                  src="/hero-character.webp"
-                  alt="3D developer character representing Muhammad Hamza Qadri holding a laptop inside a warm burnt-orange studio arch"
-                  width="800"
-                  height="930"
-                  fetchPriority="high"
-                  className="relative z-10 h-full w-full object-cover object-[50%_18%]"
+                {/* Soft floor shadow/glow directly beneath character's white sneakers */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-3 left-1/2 z-10 h-6 w-48 -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.68)_0%,rgba(232,93,31,0.16)_52%,transparent_78%)] blur-sm"
                 />
 
-                {/* Subtle inner vignette blending image edges seamlessly into dark arch */}
-                <div aria-hidden="true" className="arch-inner-vignette pointer-events-none absolute inset-0 z-20" />
+                {/* Full-body final character centered cleanly inside arch */}
+                <img
+                  src="/character-final.png"
+                  alt="3D developer character representing Muhammad Hamza Qadri in a beige oversized jacket, black turtleneck, cream wide pants, and white sneakers"
+                  width="337"
+                  height="1100"
+                  fetchPriority="high"
+                  className="relative z-20 mx-auto mb-4 block h-[87%] w-auto max-w-full object-contain object-bottom drop-shadow-[0_12px_24px_rgba(0,0,0,0.45)] sm:mb-5 sm:h-[89%]"
+                />
+
+                {/* Subtle inner vignette blending edges seamlessly into dark arch */}
+                <div aria-hidden="true" className="arch-inner-vignette pointer-events-none absolute inset-0 z-30" />
               </div>
             </div>
 

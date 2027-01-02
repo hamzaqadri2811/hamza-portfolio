@@ -1,126 +1,151 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 const SESSION_KEY = 'hamza-loader-played'
-const REPEAT_VISIT = (() => {
-  if (
-    typeof window === 'undefined' ||
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  ) {
+const WORD = 'PORTFOLIO'
+const COUNT_DURATION_MS = 1750
+const HOLD_AT_100_MS = 120
+const EXIT_DURATION_MS = 560
+const FORCE_FINISH_MS = 3000
+
+export function shouldPlayLoader() {
+  if (typeof window === 'undefined') return false
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     return false
   }
-
   try {
-    const hasPlayed = window.sessionStorage.getItem(SESSION_KEY) === 'true'
-    if (!hasPlayed) window.sessionStorage.setItem(SESSION_KEY, 'true')
-    return hasPlayed
+    return window.sessionStorage.getItem(SESSION_KEY) !== 'true'
   } catch {
-    return false
+    return true
   }
-})()
-
-const TIME_SCALE = REPEAT_VISIT ? 0.486486 : 1
-const MAX_DURATION = REPEAT_VISIT ? 2000 : 3950
+}
 
 export default function Loader({ onComplete }) {
-  const completed = useRef(false)
-  const completeRef = useRef(() => {})
+  const [percent, setPercent] = useState(0)
+  const [exiting, setExiting] = useState(false)
+  const completedRef = useRef(false)
+  const rafRef = useRef(null)
 
   useLayoutEffect(() => {
     const root = document.documentElement
     const body = document.body
-    const previousRootOverflow = root.style.overflow
-    const previousBodyOverflow = body.style.overflow
+    const prevRootOverflow = root.style.overflow
+    const prevBodyOverflow = body.style.overflow
 
     root.style.overflow = 'hidden'
     body.style.overflow = 'hidden'
 
-    const complete = () => {
-      if (completed.current) return
-      completed.current = true
-      root.style.overflow = previousRootOverflow
-      body.style.overflow = previousBodyOverflow
+    const finish = () => {
+      if (completedRef.current) return
+      completedRef.current = true
+      try {
+        window.sessionStorage.setItem(SESSION_KEY, 'true')
+      } catch {
+        // Ignore sessionStorage restrictions
+      }
+      root.style.overflow = prevRootOverflow
+      body.style.overflow = prevBodyOverflow
       onComplete()
     }
 
-    completeRef.current = complete
-    const fallbackTimer = window.setTimeout(complete, MAX_DURATION)
+    // Safety fallback — guarantees loader can never get stuck
+    const forceTimer = window.setTimeout(finish, FORCE_FINISH_MS)
+
+    let holdTimer = null
+    let exitTimer = null
+    const startTime = performance.now()
+
+    const tick = (now) => {
+      const elapsed = now - startTime
+      const raw = Math.min(elapsed / COUNT_DURATION_MS, 1)
+      // Smooth ease-out-cubic progression
+      const eased = 1 - Math.pow(1 - raw, 2.4)
+      const nextPct = raw >= 1 ? 100 : Math.min(99, Math.round(eased * 100))
+      setPercent(nextPct)
+
+      if (raw < 1) {
+        rafRef.current = requestAnimationFrame(tick)
+      } else {
+        holdTimer = window.setTimeout(() => {
+          setExiting(true)
+          exitTimer = window.setTimeout(finish, EXIT_DURATION_MS)
+        }, HOLD_AT_100_MS)
+      }
+    }
+
+    rafRef.current = requestAnimationFrame(tick)
 
     return () => {
-      window.clearTimeout(fallbackTimer)
-      root.style.overflow = previousRootOverflow
-      body.style.overflow = previousBodyOverflow
-      completeRef.current = () => {}
+      if (rafRef.current) cancelAnimationFrame(rafRef.current)
+      window.clearTimeout(forceTimer)
+      if (holdTimer) window.clearTimeout(holdTimer)
+      if (exitTimer) window.clearTimeout(exitTimer)
+      root.style.overflow = prevRootOverflow
+      body.style.overflow = prevBodyOverflow
     }
   }, [onComplete])
 
-  const handleAnimationEnd = (event) => {
-    if (event.target === event.currentTarget && event.animationName === 'loader-exit') {
-      completeRef.current()
+  // Accessibility: ensure scroll lock lifts if component unmounts early
+  useEffect(() => {
+    return () => {
+      document.documentElement.style.overflow = ''
+      document.body.style.overflow = ''
     }
-  }
+  }, [])
 
   return (
     <div
-      className={`cartoon-loader${REPEAT_VISIT ? ' cartoon-loader--repeat' : ''}`}
-      style={{ '--loader-time-scale': TIME_SCALE }}
+      className={`portfolio-loader${exiting ? ' portfolio-loader--exit' : ''}`}
       role="status"
-      aria-label="Loading portfolio"
-      onAnimationEnd={handleAnimationEnd}
+      aria-live="polite"
+      aria-label={`Loading portfolio ${percent} percent`}
     >
-      <svg
-        className="cartoon-loader__logo"
-        viewBox="0 0 370 160"
-        role="img"
-        aria-label="Hamza Qadri"
-      >
-        <g className="loader__part loader__head">
-          <path
-            className="loader__shape"
-            pathLength="1"
-            d="M39 45c0-18 13-31 32-31s32 13 32 31v14c0 18-14 32-32 32S39 77 39 59V45Z"
+      {/* Subtle warm radial studio glow behind character */}
+      <div aria-hidden="true" className="portfolio-loader__glow" />
+
+      {/* Huge condensed PORTFOLIO text behind the standing character — reveals letter by letter */}
+      <div aria-hidden="true" className="portfolio-loader__word-wrap">
+        <div className="portfolio-loader__word">
+          {WORD.split('').map((letter, idx) => (
+            <span
+              key={idx}
+              className="portfolio-loader__letter"
+              style={{ animationDelay: `${idx * 65}ms` }}
+            >
+              {letter}
+            </span>
+          ))}
+        </div>
+        <div className="portfolio-loader__subline">
+          <span>MUHAMMAD HAMZA QADRI</span>
+          <span>FULL-STACK DEVELOPER</span>
+        </div>
+      </div>
+
+      {/* Centered standing character overlapping in front of PORTFOLIO text */}
+      <div className="portfolio-loader__stage">
+        <img
+          src="/character-final.png"
+          alt="Muhammad Hamza Qadri"
+          className="portfolio-loader__character"
+          fetchPriority="high"
+        />
+        {/* Soft grounded floor shadow ellipse directly beneath sneakers */}
+        <div aria-hidden="true" className="portfolio-loader__shadow" />
+      </div>
+
+      {/* Bottom-right corner: bold percentage counter + thin burnt-orange progress line */}
+      <div className="portfolio-loader__counter">
+        <div className="portfolio-loader__percent">
+          {percent}
+          <span className="portfolio-loader__pct-symbol">%</span>
+        </div>
+        <div className="portfolio-loader__track">
+          <div
+            className="portfolio-loader__bar"
+            style={{ width: `${percent}%` }}
           />
-          <path className="loader__shape" pathLength="1" d="M40 49c-8-2-10 9-2 13m64-13c8-2 10 9 2 13" />
-          <path className="loader__shape" pathLength="1" d="M58 53v2m27-2v2m-20 15c4 5 12 5 16 0" />
-        </g>
-        <g className="loader__part loader__cap">
-          <path
-            className="loader__shape"
-            pathLength="1"
-            d="M38 39c2-18 14-29 32-29 14 0 25 8 30 20l-16 4c-7-7-20-8-30-1l-8 9-8-3Z"
-          />
-          <path className="loader__shape" pathLength="1" d="M38 38c-7 1-13 5-17 11 8 1 16 0 23-4" />
-        </g>
-        <g className="loader__part loader__hoodie">
-          <path
-            className="loader__shape"
-            pathLength="1"
-            d="M47 82 34 89c-7 4-11 12-11 21v35h99v-35c0-9-4-17-12-21l-13-7-26 12-24-12Z"
-          />
-          <path className="loader__shape" pathLength="1" d="m62 91 9 12 9-12m-9 12v18m-6-18-4 8m16-8 4 8" />
-          <path className="loader__shape" pathLength="1" d="M38 104v23m78-23v23" />
-        </g>
-        <g className="loader__part loader__wave">
-          <path
-            className="loader__shape"
-            pathLength="1"
-            d="M104 91c7-8 12-14 15-22l1-16c0-4 6-5 8-1l2 11 3-14c1-4 7-3 7 1v14l4-10c2-4 7-2 6 2l-4 15c-2 11-8 19-18 26l-12 9-12-15Z"
-          />
-        </g>
-        <g className="loader__part loader__laptop">
-          <path className="loader__shape" pathLength="1" d="M8 101h39v31H8z" />
-          <path className="loader__shape" pathLength="1" d="M4 135h49l-5 6H9l-5-6Z" />
-          <path className="loader__shape" pathLength="1" d="M15 109h25v16H15z" />
-          <path className="loader__shape" pathLength="1" d="M33 95c5 3 9 8 11 14" />
-        </g>
-        <g className="loader__lettering">
-          <text className="loader__text loader__text-small" x="157" y="61">
-            hamza
-          </text>
-          <text className="loader__text loader__text-large" x="154" y="125">
-            qadri
-          </text>
-        </g>
-      </svg>
+        </div>
+      </div>
     </div>
   )
 }

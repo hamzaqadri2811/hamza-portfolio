@@ -28,19 +28,26 @@ export default function About() {
                 {/* Arch doorway container — keeps dark studio background in both themes */}
                 <div
                   style={{ borderRadius: '180px 180px 26px 26px' }}
-                  className="relative aspect-[5/4.85] w-full overflow-hidden arch-studio-bg"
+                  className="relative flex aspect-[5/4.85] w-full justify-center overflow-hidden arch-studio-bg"
                 >
+                  {/* Soft warm orange studio glow behind upper body */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-[12%] mx-auto h-[72%] w-[84%] rounded-full bg-[radial-gradient(circle,rgba(232,93,31,0.34)_0%,rgba(232,93,31,0.08)_50%,transparent_76%)]"
+                  />
+
+                  {/* Upper-body crop of the same final character */}
                   <img
-                    src="/about-character.webp"
-                    alt="Muhammad Hamza Qadri at a minimal dark developer workspace with warm amber lighting"
-                    width="640"
-                    height="480"
+                    src="/character-final.png"
+                    alt="Muhammad Hamza Qadri wearing a beige oversized jacket and black turtleneck"
+                    width="337"
+                    height="1100"
                     loading="lazy"
-                    className="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-[1.02]"
+                    className="relative z-10 mt-6 h-[178%] w-auto max-w-none object-contain object-top drop-shadow-[0_14px_26px_rgba(0,0,0,0.45)] transition-transform duration-500 hover:scale-[1.02]"
                   />
                   <div
                     aria-hidden="true"
-                    className="arch-inner-vignette pointer-events-none absolute inset-0"
+                    className="arch-inner-vignette pointer-events-none absolute inset-0 z-20"
                   />
                 </div>
               </div>
@@ -48,7 +55,7 @@ export default function About() {
               {/* Floating Name Pill at arch bottom */}
               <div
                 style={{ boxShadow: '0 10px 26px -10px var(--shadow-color)' }}
-                className="absolute -bottom-3.5 left-1/2 flex -translate-x-1/2 items-center gap-2.5 whitespace-nowrap rounded-full border border-[var(--border)] bg-[var(--card)] px-4 py-2 text-xs font-semibold text-[var(--text)]"
+                className="absolute -bottom-3.5 left-1/2 z-30 flex -translate-x-1/2 items-center gap-2.5 whitespace-nowrap rounded-full border border-[var(--border)] bg-[var(--card)] px-4 py-2 text-xs font-semibold text-[var(--text)]"
               >
                 <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
                 Muhammad Hamza Qadri
