@@ -91,6 +91,29 @@ export const SKILL_GROUPS = [
 
 export const PROJECTS = [
   {
+    id: 'filmy',
+    title: 'Filmy',
+    featured: true,
+    stackBadge: 'Featured • Live',
+    description:
+      "Netflix-style movie streaming UI. Browse trending movies and shows with hero banners, Who's Watching profile picker with custom avatar upload, manage profiles, search, My List, trailers, and detail pages with cast and recommendations.",
+    image: '/projects/filmy.webp',
+    gallery: [
+      '/projects/filmy.webp',
+      '/projects/filmy-profiles.webp',
+    ],
+    features: [
+      'Trending movies and shows with cinematic hero banners',
+      "Who's Watching profile picker with custom avatar upload and manage profiles",
+      'Search, My List, and integrated trailer playback',
+      'Detail pages with cast information and smart recommendations',
+    ],
+    tags: ['Next.js', 'Tailwind CSS', 'TMDB API', 'Vercel'],
+    liveUrl: 'https://filmy-lemon.vercel.app',
+    liveLabel: 'Visit Live Site',
+    githubUrl: 'https://github.com/hamzaqadri2811/Filmy',
+  },
+  {
     id: 'mishorablush',
     title: 'MishoraBlush',
     featured: true,

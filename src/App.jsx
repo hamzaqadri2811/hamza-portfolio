@@ -26,11 +26,19 @@ function getInitialTheme() {
 export default function App() {
   const [theme, setTheme] = useState(getInitialTheme)
   const [selectedServices, setSelectedServices] = useState([])
+  const [loaderKey, setLoaderKey] = useState(0)
   const [loaderComplete, setLoaderComplete] = useState(() => !shouldPlayLoader())
 
   const handleLoaderComplete = useCallback(() => {
     setLoaderComplete(true)
   }, [])
+
+  const handleReplayLoader = useCallback(() => {
+    if (!loaderComplete) return
+    window.scrollTo({ top: 0, behavior: 'instant' })
+    setLoaderKey((k) => k + 1)
+    setLoaderComplete(false)
+  }, [loaderComplete])
 
   // Keep DOM attribute, meta theme-color, and localStorage synced
   useEffect(() => {
@@ -105,8 +113,8 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] transition-colors duration-200">
-        {!loaderComplete && <Loader onComplete={handleLoaderComplete} />}
-        <Navbar theme={theme} onToggleTheme={handleToggleTheme} />
+        {!loaderComplete && <Loader key={loaderKey} onComplete={handleLoaderComplete} />}
+        <Navbar theme={theme} onToggleTheme={handleToggleTheme} onReplayLoader={handleReplayLoader} />
         <main>
           <Hero entranceReady={loaderComplete} />
           <About />

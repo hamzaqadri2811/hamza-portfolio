@@ -5,7 +5,7 @@ import { NAV_LINKS } from '../data/portfolioData'
 import Logo from './Logo'
 import ThemeToggle from './ThemeToggle'
 
-export default function Navbar({ theme, onToggleTheme }) {
+export default function Navbar({ theme, onToggleTheme, onReplayLoader }) {
   const [activeSection, setActiveSection] = useState('#home')
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -36,6 +36,17 @@ export default function Navbar({ theme, onToggleTheme }) {
     setMobileOpen(false)
   }
 
+  const handleLogoClick = (event) => {
+    event.preventDefault()
+    setActiveSection('#home')
+    setMobileOpen(false)
+    if (onReplayLoader) {
+      onReplayLoader()
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+  }
+
   return (
     <header
       style={
@@ -55,8 +66,9 @@ export default function Navbar({ theme, onToggleTheme }) {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8">
         <a
           href="#home"
-          onClick={() => handleLinkClick('#home')}
-          aria-label="Muhammad Hamza Qadri, home"
+          onClick={handleLogoClick}
+          aria-label="Muhammad Hamza Qadri, replay intro"
+          title="Replay intro"
           className="relative z-10 flex shrink-0 items-center gap-2 text-[var(--text)] transition-opacity hover:opacity-85"
         >
           <Logo className="h-8 w-8 sm:h-9 sm:w-9" />
