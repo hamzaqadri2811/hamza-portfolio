@@ -18,7 +18,7 @@ export const PROFILE = {
   location: 'Pakistan · Remote Worldwide',
   heroTechTags: ['MERN', '.NET', 'PHP', 'React', 'Node.js', 'SQL'],
   stats: [
-    { value: '2', label: 'Live Projects', detail: 'MishoraBlush & SharpCut' },
+    { value: '3', label: 'Live Projects', detail: 'MishoraBlush, SharpCut & Noshistan' },
     { value: '3', label: 'Stacks', detail: 'MERN, .NET & PHP' },
     { value: '100%', label: 'Responsive', detail: 'Built for desktop & mobile' },
   ],
@@ -158,70 +158,6 @@ export const PROJECTS = [
     liveUrl: 'https://noshistan-demo.vercel.app',
     liveLabel: 'Open Demo',
     githubUrl: 'https://github.com/hamzaqadri2811/noshistan',
-  },
-  {
-    id: 'pos-php',
-    title: 'POS Dashboard',
-    isDemo: true,
-    stackBadge: 'PHP',
-    description:
-      'Retail Point of Sale dashboard supporting fast billing, live cart totals, stock deduction, daily sales summaries, and printable customer receipts.',
-    image: '/projects/pos-php.webp',
-    gallery: ['/projects/pos-php.webp'],
-    features: [
-      'Fast billing with live cart totals',
-      'Stock deduction and daily sales summaries',
-      'Printable customer receipts',
-    ],
-    tags: ['PHP', 'MySQL', 'JavaScript', 'Tailwind'],
-  },
-  {
-    id: 'business-react',
-    title: 'Business Website',
-    isDemo: true,
-    stackBadge: 'React',
-    description:
-      'Modern corporate website crafted for crisp storytelling, fast page loads, lead generation forms, and seamless mobile responsiveness.',
-    image: '/projects/business-react.webp',
-    gallery: ['/projects/business-react.webp'],
-    features: [
-      'Crisp storytelling for a modern corporate website',
-      'Fast page loads',
-      'Lead generation forms and seamless mobile responsiveness',
-    ],
-    tags: ['React', 'Vite', 'Tailwind CSS', 'Responsive'],
-  },
-  {
-    id: 'expense-nextjs',
-    title: 'Expense Tracker',
-    isDemo: true,
-    stackBadge: 'Next.js',
-    description:
-      'Personal finance tracker featuring categorized spending, monthly visual summaries, recurring budget targets, and quick transaction logging.',
-    image: '/projects/expense-nextjs.webp',
-    gallery: ['/projects/expense-nextjs.webp'],
-    features: [
-      'Categorized spending with monthly visual summaries',
-      'Recurring budget targets',
-      'Quick transaction logging',
-    ],
-    tags: ['Next.js', 'React', 'Charts', 'SQL'],
-  },
-  {
-    id: 'chat-nodejs',
-    title: 'Chat App',
-    isDemo: true,
-    stackBadge: 'Node.js',
-    description:
-      'Real-time messaging web application supporting instant room and direct chats, online presence indicators, typing states, and persistent history.',
-    image: '/projects/chat-nodejs.webp',
-    gallery: ['/projects/chat-nodejs.webp'],
-    features: [
-      'Instant room and direct chats',
-      'Online presence indicators and typing states',
-      'Persistent message history',
-    ],
-    tags: ['Node.js', 'Socket.io', 'Express', 'MongoDB'],
   },
 ]
 
